@@ -12,6 +12,8 @@ docker compose up --build -d
 
 The app runs on `http://localhost:8000`. The database and migrations are set up automatically.
 
+To use a different port, change the first number in `docker-compose.yml` (e.g. `"9000:8000"` → `http://localhost:9000`), then run `docker compose up -d`.
+
 ### Useful commands
 
 ```bash
