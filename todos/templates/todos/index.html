@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="{% static 'todos/style.css' %}">
+</head>
+<body>
+    <main class="card">
+        <h1>Todo List</h1>
+
+        <form action="{% url 'add' %}" method="post" class="add-form">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="What needs to be done?" maxlength="200" required autofocus>
+            <button type="submit">Add</button>
+        </form>
+
+        <ul class="todo-list">
+            {% for todo in todos %}
+            <li class="{% if todo.done %}done{% endif %}">
+                <form action="{% url 'toggle' todo.pk %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="check" title="Toggle">{% if todo.done %}&#10003;{% endif %}</button>
+                </form>
+                <span class="title">{{ todo.title }}</span>
+                <form action="{% url 'delete' todo.pk %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="delete" title="Delete">&times;</button>
+                </form>
+            </li>
+            {% empty %}
+            <li class="empty">Nothing to do yet.</li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>
